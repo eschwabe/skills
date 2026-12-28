@@ -1,7 +1,7 @@
 ---
 name: pr
 description: "Use when writing a PR body."
-license: MIT (LICENSES/mattpocock-skills.txt)
+license: MIT (LICENSES/mattpocock-skills.txt, LICENSES/humanlayer-skills.txt)
 ---
 
 Use this template for writing the PR body:

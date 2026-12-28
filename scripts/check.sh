@@ -24,6 +24,7 @@ for dir in skills/*/; do
     continue
   fi
   if [ "$(head -n 1 "$file")" != "---" ] ||
+    ! tail -n +2 "$file" | grep -qx -- '---' ||
     ! header=$(yq --front-matter=extract '.' "$file"); then
     fail "$file has no valid header"
     continue
@@ -44,7 +45,9 @@ for target in "$tmp/.claude/skills" "$tmp/.agents/skills"; do
     [ "$target/$name/SKILL.md" -ef "${dir}SKILL.md" ] || fail "install.sh did not link $name into $target"
   done
 done
-[ -z "$(HOME="$tmp" ./install.sh)" ] || fail "install.sh changed something on a second run"
+if ! output=$(HOME="$tmp" ./install.sh 2>&1) || [ -n "$output" ]; then
+  fail "install.sh did not leave its own links alone on a second run"
+fi
 
 # A skill that is already there must be left alone and reported.
 mkdir -p "$tmp/other/$name"

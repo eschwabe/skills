@@ -41,3 +41,11 @@ Copied on 2026-12-28 and edited to work on their own in any tool. Both sources a
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) at `558baad`: diagnosing-bugs, grilling, handoff, pr, retro, tdd, writing-for-agents
 - [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) at `515153c`: architect, blast-radius, unslop
+
+## Checks
+
+CI runs `scripts/check.sh` on every pull request. It lints the shell scripts, checks each skill's header, and tries `install.sh` in a temporary folder. To run it yourself, install [ShellCheck](https://www.shellcheck.net) and [yq](https://github.com/mikefarah/yq).
+
+## License
+
+[MIT](LICENSE). Skills copied from other projects keep their own MIT notices, in [LICENSES](LICENSES).

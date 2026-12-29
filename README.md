@@ -34,7 +34,11 @@ It follows `main`, so updates arrive on their own.
 opencode plugin -g github:eschwabe/skills
 ```
 
-To update, run the same command with `--force`.
+To update, delete OpenCode's cached copy and restart it. OpenCode 1 has no update command, and `--force` keeps the old copy.
+
+```bash
+rm -rf ~/.cache/opencode/packages/github:eschwabe/skills
+```
 
 ### Pi
 

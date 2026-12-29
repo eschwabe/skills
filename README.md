@@ -20,25 +20,15 @@ claude plugin marketplace update eschwabe-skills
 claude plugin update eschwabe@eschwabe-skills
 ```
 
-### OpenCode 2 (2.0.4 or later)
+### OpenCode
+
+This needs OpenCode 2 (2.0.4 or later).
 
 ```bash
 opencode plugin add github:eschwabe/skills#main
 ```
 
 It follows `main`, so updates arrive on their own.
-
-### OpenCode 1 (1.18.29 or later)
-
-```bash
-opencode plugin -g github:eschwabe/skills
-```
-
-To update, delete OpenCode's cached copy and restart it. OpenCode 1 has no update command, and `--force` keeps the old copy.
-
-```bash
-rm -rf ~/.cache/opencode/packages/github:eschwabe/skills
-```
 
 ### Pi
 
@@ -66,6 +56,19 @@ find ~/.claude/skills ~/.agents/skills -maxdepth 1 -type l -lname "$PWD/skills/*
 
 It deletes only links into this clone, and prints each one.
 
+## Code mode
+
+In code mode, the agent writes a script that makes several tool calls in one step. A plugin can't turn it on, so set it once on each machine.
+
+| Tool | Code mode | To turn it on |
+|---|---|---|
+| Claude Code | Experimental, off by default | Add `"env": { "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1" }` to `~/.claude/settings.json` |
+| OpenCode 2 | On by default | Nothing to do |
+| Pi | Turns on by itself only for MCP servers | Add `"defaultTools": ["+codemode"]` to `~/.pi/agent/settings.json` |
+| Antigravity | Not built in | Not available |
+
+In Claude Code, it works only in interactive terminal sessions. You can resume a code mode session only with code mode on. [Anthropic's guide](https://code.claude.com/docs/en/code-mode) lists the current limits.
+
 ## Skills
 
 "On request" skills run only when you ask for them by name. "Automatic" skills can also be picked by the agent when the task fits.
@@ -83,9 +86,9 @@ It deletes only links into this clone, and prints each one.
 | [unslop](skills/unslop/SKILL.md) | On request | Remove AI-sounding patterns from writing |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Automatic | Write skills and `AGENTS.md` files that agents follow |
 
-To run one by name, type `/eschwabe:grilling` in Claude Code or Antigravity, `/grilling` in OpenCode 1, `@grilling` in OpenCode 2, or `/skill:grilling` in Pi.
+To run one by name, type `/eschwabe:grilling` in Claude Code or Antigravity, `@grilling` in OpenCode, or `/skill:grilling` in Pi.
 
-To make a skill on request only, set `disable-model-invocation: true` at the top of its `SKILL.md`. Remove the line to make it automatic. OpenCode 1 ignores this setting, so there the agent can pick any skill.
+To make a skill on request only, set `disable-model-invocation: true` at the top of its `SKILL.md`. Remove the line to make it automatic.
 
 ## Sources
 

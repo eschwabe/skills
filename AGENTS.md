@@ -7,7 +7,7 @@ Guidance for coding agents working in this repository.
 A personal set of skills for AI coding tools. Each folder in `skills/` is one skill: a `SKILL.md` and any files it uses. The repo is also a plugin, so each tool installs it directly from GitHub:
 
 - Claude Code: `.claude-plugin/plugin.json`, listed by `.claude-plugin/marketplace.json`
-- OpenCode 1 and 2: `index.js`, the `main` of `package.json`
+- OpenCode 2: `index.js`, the `main` of `package.json`
 - Pi: the `pi` key in `package.json`
 - Antigravity: `.antigravity-plugin/plugin.json`
 

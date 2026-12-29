@@ -1,5 +1,4 @@
-// OpenCode plugin: registers every skill in skills/.
-// OpenCode 1 calls server() and OpenCode 2 calls setup(). No dependencies.
+// OpenCode 2 plugin: registers every skill in skills/. No dependencies.
 import { readdirSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
@@ -31,15 +30,6 @@ export function readSkills() {
 
 export default {
   id: "eschwabe-skills",
-
-  async server() {
-    return {
-      async config(config) {
-        config.skills ??= {}
-        config.skills.paths = [...(config.skills.paths ?? []), root]
-      },
-    }
-  },
 
   async setup(ctx) {
     const skills = readSkills()

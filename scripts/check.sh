@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Check the skills and the install script. CI runs this on every pull request.
-# Needs shellcheck and yq (https://github.com/mikefarah/yq).
+# Check the skills and the plugin files. CI runs this on every pull request.
+# Needs shellcheck, yq (https://github.com/mikefarah/yq), jq and node.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -24,7 +24,7 @@ for dir in skills/*/; do
     continue
   fi
   if [ "$(head -n 1 "$file")" != "---" ] ||
-    ! tail -n +2 "$file" | grep -qx -- '---' ||
+    ! grep -qx -- '---' <<<"$(tail -n +2 "$file")" ||
     ! header=$(yq --front-matter=extract '.' "$file"); then
     fail "$file has no valid header"
     continue
@@ -35,27 +35,26 @@ for dir in skills/*/; do
 done
 [ "$count" -gt 0 ] || fail "no skills found"
 
-echo "Install script"
-tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
-HOME="$tmp" ./install.sh >/dev/null || fail "install.sh failed in an empty home folder"
-for target in "$tmp/.claude/skills" "$tmp/.agents/skills"; do
-  for dir in skills/*/; do
-    name=$(basename "$dir")
-    [ "$target/$name/SKILL.md" -ef "${dir}SKILL.md" ] || fail "install.sh did not link $name into $target"
-  done
+echo "Plugin files"
+for file in package.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .antigravity-plugin/plugin.json; do
+  jq -e '.name' "$file" >/dev/null || fail "$file is not valid JSON with a name"
 done
-if ! output=$(HOME="$tmp" ./install.sh 2>&1) || [ -n "$output" ]; then
-  fail "install.sh did not leave its own links alone on a second run"
-fi
+for file in .claude-plugin/plugin.json .antigravity-plugin/plugin.json; do
+  [ "$(jq -r '.name' "$file")" = "$(jq -r '.plugins[0].name' .claude-plugin/marketplace.json)" ] ||
+    fail "$file: name must match .claude-plugin/marketplace.json"
+done
+[ "$(jq -r '.main' package.json)" = ./index.js ] || fail "package.json: main must be ./index.js"
+[ "$(jq -r '.pi.skills[0]' package.json)" = ./skills ] || fail "package.json: pi.skills must be ./skills"
 
-# A skill that is already there must be left alone and reported.
-mkdir -p "$tmp/other/$name"
-echo mine >"$tmp/other/$name/SKILL.md"
-if ./install.sh "$tmp/other" >/dev/null 2>&1; then
-  fail "install.sh did not report the skill it skipped"
-fi
-[ "$(cat "$tmp/other/$name/SKILL.md")" = mine ] || fail "install.sh replaced an existing skill"
+# index.js reads the headers without a YAML parser, so compare it with yq.
+expected=$(for dir in skills/*/; do
+  yq --front-matter=extract -o=json '.' "${dir}SKILL.md"
+done | jq -cS '{name, description, autoinvoke: (.["disable-model-invocation"] != true)}' | sort)
+actual=$(node --input-type=module -e '
+  const { readSkills } = await import(process.cwd() + "/index.js")
+  for (const skill of readSkills()) console.log(JSON.stringify(skill))
+' | jq -cS '{name, description, autoinvoke}' | sort) || fail "index.js could not read the skills"
+[ "$actual" = "$expected" ] || fail "index.js does not read the same skill headers as yq"
 
 [ "$failed" -eq 0 ] && echo "All checks passed for $count skills"
 exit "$failed"

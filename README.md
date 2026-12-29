@@ -1,18 +1,66 @@
 # skills
 
-My personal set of skills for AI coding tools: Claude Code, OpenCode, Pi and anything else that reads `SKILL.md` files.
+My personal set of skills for AI coding tools. It installs as a plugin in Claude Code, OpenCode, Pi and Antigravity.
 
 ## Install
 
+Each tool installs this repo with its own plugin or package command. There is nothing to clone.
+
+### Claude Code
+
 ```bash
-git clone https://github.com/eschwabe/skills.git
-cd skills
-./install.sh
+claude plugin marketplace add eschwabe/skills
+claude plugin install eschwabe@eschwabe-skills
 ```
 
-The script links each skill into `~/.claude/skills` (Claude Code, OpenCode) and `~/.agents/skills` (Pi, OpenCode). To use another folder, pass it: `./install.sh ~/some/skills`. It never replaces a skill that is already there.
+To update:
 
-To update, run `git pull`. Run `./install.sh` again only when a skill is added.
+```bash
+claude plugin marketplace update eschwabe-skills
+claude plugin update eschwabe@eschwabe-skills
+```
+
+### OpenCode 2 (2.0.4 or later)
+
+```bash
+opencode plugin add github:eschwabe/skills#main
+```
+
+It follows `main`, so updates arrive on their own.
+
+### OpenCode 1 (1.18.29 or later)
+
+```bash
+opencode plugin -g github:eschwabe/skills
+```
+
+To update, run the same command with `--force`.
+
+### Pi
+
+```bash
+pi install git:github.com/eschwabe/skills
+```
+
+To update, run `pi update --extensions`.
+
+### Antigravity
+
+```bash
+agy plugin install https://github.com/eschwabe/skills
+```
+
+To update, run the same command again.
+
+### If you used the old install script
+
+`install.sh` is gone. Remove the links it made, or each skill can show up twice. Run this from your clone of this repo:
+
+```bash
+find ~/.claude/skills ~/.agents/skills -maxdepth 1 -type l -lname "$PWD/skills/*" -print -delete
+```
+
+It deletes only links into this clone, and prints each one.
 
 ## Skills
 
@@ -31,7 +79,7 @@ To update, run `git pull`. Run `./install.sh` again only when a skill is added.
 | [unslop](skills/unslop/SKILL.md) | On request | Remove AI-sounding patterns from writing |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Automatic | Write skills and `AGENTS.md` files that agents follow |
 
-To run one by name, type `/grilling` in Claude Code or OpenCode 1, `@grilling` in OpenCode 2, or `/skill:grilling` in Pi.
+To run one by name, type `/eschwabe:grilling` in Claude Code or Antigravity, `/grilling` in OpenCode 1, `@grilling` in OpenCode 2, or `/skill:grilling` in Pi.
 
 To make a skill on request only, set `disable-model-invocation: true` at the top of its `SKILL.md`. Remove the line to make it automatic. OpenCode 1 ignores this setting, so there the agent can pick any skill.
 
@@ -45,7 +93,7 @@ Copied on 2026-12-28 and edited to work on their own in any tool. All sources ar
 
 ## Checks
 
-CI runs `scripts/check.sh` on every pull request. It lints the shell scripts, checks each skill's header, and tries `install.sh` in a temporary folder. To run it yourself, install [ShellCheck](https://www.shellcheck.net) and [yq](https://github.com/mikefarah/yq).
+CI runs `scripts/check.sh` on every pull request. It lints the shell script, checks each skill's header, and checks that the plugin files are valid and cover every skill. To run it yourself, install [ShellCheck](https://www.shellcheck.net), [yq](https://github.com/mikefarah/yq), [jq](https://jqlang.org) and [Node.js](https://nodejs.org).
 
 ## License
 

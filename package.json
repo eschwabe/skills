@@ -1,0 +1,13 @@
+{
+  "name": "eschwabe-skills",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Eric's personal skills for planning, building, debugging and writing with coding agents",
+  "license": "MIT",
+  "repository": "github:eschwabe/skills",
+  "type": "module",
+  "main": "./index.js",
+  "pi": {
+    "skills": ["./skills"]
+  }
+}

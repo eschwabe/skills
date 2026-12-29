@@ -17,5 +17,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      # shellcheck and yq come with the runner.
+      # shellcheck, yq, jq and node come with the runner.
       - run: scripts/check.sh

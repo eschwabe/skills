@@ -1,0 +1,7 @@
+{
+  "name": "eschwabe",
+  "description": "Eric's personal skills for planning, building, debugging and writing with coding agents",
+  "author": { "name": "Eric Schwabe", "url": "https://github.com/eschwabe" },
+  "repository": "https://github.com/eschwabe/skills",
+  "license": "MIT"
+}

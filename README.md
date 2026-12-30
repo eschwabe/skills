@@ -28,7 +28,7 @@ This needs OpenCode 2 (2.0.4 or later).
 opencode plugin add github:eschwabe/skills#main
 ```
 
-It follows `main`, so updates arrive on their own.
+It follows `main`, so updates arrive on their own. If you already have a skill with the same name, OpenCode keeps yours.
 
 ### Pi
 
@@ -48,7 +48,7 @@ To update, run the same command again.
 
 ### If you used the old install script
 
-`install.sh` is gone. Remove the links it made, or each skill can show up twice. Run this from your clone of this repo:
+`install.sh` is gone. Remove the links it made. Otherwise a skill can show up twice, and OpenCode keeps using the linked copy instead of the plugin's. Run this from your clone of this repo:
 
 ```bash
 find ~/.claude/skills ~/.agents/skills -maxdepth 1 -type l -lname "$PWD/skills/*" -print -delete

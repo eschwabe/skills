@@ -81,7 +81,9 @@ In Claude Code, it works only in interactive terminal sessions. You can resume a
 | [grilling](skills/grilling/SKILL.md) | Automatic | Get interviewed about a plan until every decision is settled |
 | [handoff](skills/handoff/SKILL.md) | On request | Summarize a session so another agent can continue it |
 | [pr](skills/pr/SKILL.md) | Automatic | Write a PR description with a visual summary, evidence and merge risk |
+| [refine-pr-review](skills/refine-pr-review/SKILL.md) | On request | Settle the review comments on your PR one by one, and draft the replies |
 | [retro](skills/retro/SKILL.md) | On request | Turn a session's mistakes into better checks and instructions |
+| [self-review](skills/self-review/SKILL.md) | On request | Have a fresh agent review your change before you open a PR |
 | [tdd](skills/tdd/SKILL.md) | Automatic | Build one failing test at a time |
 | [unslop](skills/unslop/SKILL.md) | On request | Remove AI-sounding patterns from writing |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Automatic | Write skills and `AGENTS.md` files that agents follow |
@@ -92,11 +94,12 @@ To make a skill on request only, set `disable-model-invocation: true` at the top
 
 ## Sources
 
-Copied on 2026-12-28 and edited to work on their own in any tool. All sources are MIT licensed, and their notices are in [LICENSES](LICENSES).
+Copied on 2026-12-28, or on the date shown, and edited to work on their own in any tool. All sources are MIT licensed, and their notices are in [LICENSES](LICENSES).
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) at `558baad`: diagnosing-bugs, grilling, handoff, pr, retro, tdd, writing-for-agents
 - [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) at `515153c`: architect, blast-radius, unslop
 - [humanlayer/skills](https://github.com/humanlayer/skills): part of pr, by way of mattpocock/skills
+- [eai-org/agent-toolkit](https://github.com/eai-org/agent-toolkit) at `0336131`, on 2026-12-30: refine-pr-review and self-review, both heavily shortened, and one rule in handoff
 
 ## Checks
 

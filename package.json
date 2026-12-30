@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": "github:eschwabe/skills",
   "type": "module",
-  "main": "./index.js",
+  "main": "./.opencode/plugins/eschwabe-skills.js",
   "pi": {
     "skills": ["./skills"]
   }

@@ -1,0 +1,12 @@
+{
+  "name": "eschwabe-skills",
+  "description": "Personal skills for planning, building, debugging and writing with coding agents",
+  "owner": { "name": "Eric Schwabe" },
+  "plugins": [
+    {
+      "name": "eschwabe",
+      "description": "Personal skills for planning, building, debugging and writing with coding agents",
+      "source": "./"
+    }
+  ]
+}

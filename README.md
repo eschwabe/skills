@@ -1,12 +1,30 @@
 # skills
 
-My personal set of skills for AI coding tools. It installs as a plugin in Claude Code, OpenCode, Pi and Antigravity.
+My personal set of skills for AI coding tools. It installs as a plugin in Claude, OpenCode, Pi and Antigravity.
 
 ## Install
 
-Each tool installs this repo with its own plugin or package command. There is nothing to clone.
+Each tool installs this repo with its own plugin or package feature. There is nothing to clone.
 
-### Claude Code
+### Claude
+
+Install it on claude.ai or in the Claude Code terminal, not both. If you do both, terminal sessions load the terminal copy, which doesn't get updates from claude.ai.
+
+#### On claude.ai
+
+This adds the plugin to your account, so it works in chat, Cowork and Claude Code.
+
+1. Open [**Customize > Plugins**](https://claude.ai/customize/plugins) and select **Add > Add marketplace**.
+2. Enter `eschwabe/skills`.
+3. Add the `eschwabe` plugin and make sure it's turned on.
+
+Claude Code downloads it the next time you start it, if you're signed in with the same claude.ai account. If the skills aren't there yet, run `/reload-plugins`. The plugin shows as `eschwabe@synced` in `claude plugin list`.
+
+To update, select **Check for updates** on the marketplace, then restart Claude Code. To get updates without checking, turn on **Sync automatically** there.
+
+#### In the Claude Code terminal
+
+Use this if you don't sign in to Claude Code with a claude.ai account, or want the plugin on one machine only.
 
 ```bash
 claude plugin marketplace add eschwabe/skills
@@ -18,6 +36,12 @@ To update:
 ```bash
 claude plugin marketplace update eschwabe-skills
 claude plugin update eschwabe@eschwabe-skills
+```
+
+To switch to the claude.ai copy, remove this one:
+
+```bash
+claude plugin uninstall eschwabe@eschwabe-skills
 ```
 
 ### OpenCode

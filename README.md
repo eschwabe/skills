@@ -101,6 +101,7 @@ In Claude Code, it works only in interactive terminal sessions. You can resume a
 |---|---|---|
 | [architect](skills/architect/SKILL.md) | On request | Sketch two designs and pick one before writing code |
 | [blast-radius](skills/blast-radius/SKILL.md) | On request | Find what a change could break elsewhere, and prove the key safety claim |
+| [d2](skills/d2/SKILL.md) | Automatic | Draw and animate software diagrams in D2, and check how they render |
 | [diagnosing-bugs](skills/diagnosing-bugs/SKILL.md) | Automatic | Reproduce a hard bug reliably, then find and fix the cause |
 | [grilling](skills/grilling/SKILL.md) | Automatic | Get interviewed about a plan until every decision is settled |
 | [handoff](skills/handoff/SKILL.md) | On request | Summarize a session so another agent can continue it |
@@ -114,16 +115,19 @@ In Claude Code, it works only in interactive terminal sessions. You can resume a
 
 To run one by name, type `/eschwabe:grilling` in Claude Code or Antigravity, `@grilling` in OpenCode, or `/skill:grilling` in Pi.
 
+The d2 skill needs the [D2 command line tool](https://github.com/d2lang/d2#install), version 0.12 or later, or [uv](https://docs.astral.sh/uv/) to run it without installing.
+
 To make a skill on request only, set `disable-model-invocation: true` at the top of its `SKILL.md`. Remove the line to make it automatic.
 
 ## Sources
 
-Copied on 2026-12-28, or on the date shown, and edited to work on their own in any tool. All sources are MIT licensed, and their notices are in [LICENSES](LICENSES).
+Copied on 2026-12-28, or on the date shown, and edited to work on their own in any tool. Sources are MIT licensed, except d2, which is MPL 2.0. Their licenses are in [LICENSES](LICENSES).
 
 - [mattpocock/skills](https://github.com/mattpocock/skills) at `558baad`: diagnosing-bugs, grilling, handoff, pr, retro, tdd, writing-for-agents
 - [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) at `515153c`: architect, blast-radius, unslop
 - [humanlayer/skills](https://github.com/humanlayer/skills): part of pr, by way of mattpocock/skills
 - [eai-org/agent-toolkit](https://github.com/eai-org/agent-toolkit) at `0336131`, on 2026-12-30: refine-pr-review and self-review, both heavily shortened, and one rule in handoff
+- [d2lang/d2](https://github.com/d2lang/d2/tree/master/skills) at `7f69b8c`, on 2027-01-01: d2, with one line added for when D2 isn't installed
 
 ## Checks
 
@@ -131,4 +135,4 @@ CI runs `scripts/check.sh` on every pull request. It lints the shell script, che
 
 ## License
 
-[MIT](LICENSE). Skills copied from other projects keep their own MIT notices, in [LICENSES](LICENSES).
+[MIT](LICENSE). Skills copied from other projects keep their own licenses, in [LICENSES](LICENSES).
